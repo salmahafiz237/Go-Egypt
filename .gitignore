@@ -1,0 +1,10 @@
+# Visual Studio temp files
+.vs/
+
+# Build results
+bin/
+obj/
+
+backend/GoEgypt Solution/GoEgypt/appsettings.Development.json
+
+backend/GoEgypt Solution/GoEgypt/appsettings.json

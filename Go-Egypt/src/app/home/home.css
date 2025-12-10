@@ -1,0 +1,344 @@
+
+
+input.custom {
+    box-shadow: none;
+}
+
+input.custom:focus {
+    box-shadow: none;
+    /* Focus color matching the brand warning/amber color */
+    border-color: #ffc107 !important;
+    box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25) !important;
+}
+
+/* Custom Brand Colors for consistency */
+.text-warning {
+    color: #ffc107 !important; /* Bootstrap warning color */
+}
+
+.explore-btn {
+  background-color: rgba(224, 141, 0, 1);
+  color: white;
+  border: none;
+  transition: background-color 0.3s;
+  /* Ensure the explore button content is centered on all sizes (icon + text) */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+}
+
+.explore-btn:hover {
+  background-color: rgb(192, 120, 0);
+}
+
+/* Custom Class for dark text on hover for warning links */
+.text-warning.hover-dark-warning:hover {
+    color: #333 !important;
+}
+
+/* Custom Utility Classes for smooth effects */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+}
+
+.hover-shadow:hover {
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important;
+}
+
+.hover-scale {
+    transition: transform 0.5s ease;
+}
+
+.hover-scale:hover {
+    transform: scale(1.05);
+}
+
+/*
+|--------------------------------------------------------------------------
+| 2. HERO SECTION & RESPONSIVENESS
+|--------------------------------------------------------------------------
+*/
+.image {
+    
+    background-image: url(../../assets/img3.wallspic.com-great_pyramid_of_giza-monument-historic_site-wonders_of_the_world-egyptian_pyramids-2880x1800.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh; 
+}
+
+/* Base styles for content and explore box */
+.content {
+  max-width: 760px;
+  width: 100%;
+}
+.hero-explore {
+  width: 100%;
+  background-clip: padding-box;
+}
+
+/* Apply desktop/laptop lift universally so tablet and mobile match the laptop look */
+.hero-explore {
+  position: relative;
+  z-index: 25;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  /* same lift as desktop/laptop on all sizes */
+  transform: translateY(-50px);
+  box-shadow: 0 .75rem 2rem rgba(0,0,0,0.18);
+}
+
+/* Small adjustments preserved for small screens (padding/icons) */
+@media (max-width: 575.98px) {
+  .hero-explore .position-relative i.position-absolute {
+    left: 0.75rem;
+  }
+  .hero-explore input.form-control {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+}
+
+/* Ensure alignment with title on md+ (keeps margin alignment if needed) */
+@media (min-width: 768px) {
+  .hero-explore {
+    margin-left: 2.45em !important;
+  }
+}
+
+/* Make sure form controls stack nicely on xs and have consistent spacing */
+.hero-explore .row > [class*='col-'] {
+  display: flex;
+  align-items: center;
+}
+/*
+|--------------------------------------------------------------------------
+| 3. SECTION 1: FEATURED DESTINATIONS (Static Grid)
+|--------------------------------------------------------------------------
+*/
+
+/* --- 1. ستايل الصور (كما هو) --- */
+.card-img-wrapper {
+  overflow: hidden; 
+  position: relative;
+  height: 200px;
+}
+.card-img-zoom {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.card:hover .card-img-zoom {
+  transform: scale(1.05);
+}
+
+/* --- 2. ستايل الزر الداخلي (كما هو) --- */
+.btn-details-custom {
+  background-color: #FFFBEB; 
+  color: #B45309;           
+  /* border: 1px solid #FDE68A;  */
+  transition: all 0.3s ease;
+}
+.btn-details-custom:hover {
+  background-color: #FEF3C7; 
+}
+.btn-details-custom:hover{
+  color: #B45309;
+}
+
+/* [routerLink]="['/attractions', card.id]" */
+/*
+|--------------------------------------------------------------------------
+| 4. SECTION 2: DISCOVER PHARAOHS LAND (Image Gallery)
+|--------------------------------------------------------------------------
+*/
+.section2 img {
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    /* إضافة تأثير حركة خفيف على الصور لزيادة الجمالية */
+    transition: transform 0.3s ease;
+}
+
+.section2 img:hover {
+    transform: scale(1.05);
+}
+
+/*
+|--------------------------------------------------------------------------
+| 5. SECTION 3: SYMBOLS & GOVERNORATES CARDS
+|--------------------------------------------------------------------------
+*/
+
+/* Symbols Section Background */
+.sec1 {
+    background-color: #fdf4e1; /* لون بيج فاتح للقسم */
+}
+
+/* General Card Styles (Governorate Cards) */
+.card.governorate-card {
+    border: none;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    position: relative;
+    color: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+}
+.card.governorate-card img {
+    height: 100%; /* تأكيد أن الصورة تملأ البطاقة بالكامل */
+    object-fit: cover;
+    border-radius: 0.75rem;
+    transition: transform 0.4s ease;
+}
+.card.governorate-card:hover {
+    transform: translateY(-5px); /* رفع خفيف */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+.card.governorate-card:hover img {
+    transform: scale(1.1);
+}
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+    /* تدرج لوني أكثر نعومة للـ overlay */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+    border-radius: 0.75rem;
+}
+
+
+.btn.symbols-btn {
+  background-color: #b45309; /* اللون الأساسي للزر */
+  color: white;
+  border: none;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.btn.symbols-btn:hover {
+  background-color: rgb(133, 61, 6); /* لون أغمق عند hover */
+  color: white;
+}
+/* Card Hover Effect for "Complete Your Experience" */
+.card-hover {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/*
+|--------------------------------------------------------------------------
+| 6. FAQ (Accordion)
+|--------------------------------------------------------------------------
+*/
+
+/* Base Accordion Customization */
+.faq-accordion {
+    --bs-accordion-bg: transparent;
+    --bs-accordion-border-width: 0;
+    --bs-accordion-btn-focus-box-shadow: none;
+    --bs-accordion-active-bg: transparent;
+    --bs-accordion-active-color: #ffc107; /* اللون البرتقالي للسؤال المفتوح */
+    --bs-accordion-color: #212529; /* لون النص للسؤال العادي */
+
+    /* Custom icon for the arrow (chevron) matching Bootstrap default style */
+    --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23212529'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    /* Active icon (when opened) */
+    --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffc107'%3e%3cpath fill-rule='evenodd' d='M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708l6-6z'/%3e%3c/svg%3e");
+}
+
+.faq-accordion .accordion-item {
+    border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+.faq-accordion .accordion-button {
+    padding: 1.5rem 0;
+    font-weight: 700; /* جعل النص أغمق قليلاً */
+}
+
+.faq-accordion .accordion-body {
+    padding: 0.5rem 0 1.5rem;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| 7. NEWSLETTER SECTION
+|--------------------------------------------------------------------------
+*/
+.orange-newsletter-section {
+    background-color: #b45309; /* لون برتقالي داكن / عنبري */
+    padding: 6rem 0;
+}
+
+.btn-subscribe {
+    background-color: #58290cec !important; /* لون داكن جداً */
+    color: white !important;
+    border: 1px solid #58290c !important;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-subscribe:hover {
+    background-color: #4a220a !important;
+    color: white !important;
+}
+
+
+/*Explore Egypt By Governorate*/
+.btn-outline-custom {
+  border: 2px solid rgba(224, 141, 0, 1); /* لون البوردر */
+  background-color: transparent;          /* خلفية شفافة */
+  color: rgba(224, 141, 0, 1);           /* لون النص زي البوردر */
+  transition: all 0.3s ease;             /* تأثير smooth */
+}
+
+.btn-outline-custom:hover {
+  background-color: rgba(224, 141, 0, 1); /* الخلفية تصبح برتقالية */
+  color: white;                            /* النص يصبح أبيض */
+  border-color: rgba(224, 141, 0, 1);     /* تبقى نفس لون البوردر */
+}
+
+/*Discover the Land of Pharaohs*/
+:root {
+  --main-color: #b45309;
+}
+
+/* زر Explore Attractions */
+.btn-explore {
+  color: var(--main-color);
+  border: 2px solid white;
+  transition: all 0.3s ease;
+}
+
+.btn-explore:hover {
+  background-color: var(--main-color);
+  color: white;
+  border-color: var(--main-color);
+}
+
+/* زر Plan Your Journey */
+.btn-plan {
+  background-color: var(--main-color);
+  color: white;
+  border: 2px solid var(--main-color);
+  transition: all 0.3s ease;
+}
+
+.btn-plan:hover {
+  background-color: white;
+  color: var(--main-color);
+  border-color: var(--main-color);
+}
